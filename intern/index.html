@@ -267,11 +267,8 @@ img, video { display: block; max-width: 100%; }
 
   // ---------- Medien (verschlüsselt) ----------
   const cache = new Map();
-  function medium(id, typ) {
-    if (!cache.has(id)) cache.set(id, fetch("m/" + id + ".bin").then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
-      .then(entschluesseln).then(buf => URL.createObjectURL(new Blob([buf], { type: typ }))));
-    return cache.get(id);
-  }
+  // Bilder und Filme liegen offen im Showroom (gleiche Dateien), nur Preise und Liste sind verschlüsselt
+  function medium(id, typ) { return Promise.resolve("../showroom/m/" + id + (typ === "video/mp4" ? ".mp4" : ".webp")); }
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     io.unobserve(e.target);
