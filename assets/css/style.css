@@ -1139,3 +1139,20 @@ html.lgen-lock { overflow: hidden; }
 .srx.is-open .srx__box { opacity: 1; transform: none; }
 .srx__frame { width: 100%; height: 100%; border: 0; display: block; background: transparent; color-scheme: dark; }
 @media (prefers-reduced-motion: reduce) { .srx__bg, .srx__box { transition: none; } }
+
+/* ---------- Menüboard über mehrere Bildschirme ---------- */
+.mbw__scroll { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
+.mbw__wall { position: relative; aspect-ratio: 9 / 4; background: #000; box-shadow: 0 0 0 6px #1d1d1d, 0 40px 110px rgba(0,0,0,.6); }
+.mbw__wall video { width: 100%; height: 100%; object-fit: cover; }
+.mbw__wall i { position: absolute; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: #0a0a0a; }
+.mbw__wall i:nth-of-type(1) { left: 25%; } .mbw__wall i:nth-of-type(2) { left: 50%; } .mbw__wall i:nth-of-type(3) { left: 75%; }
+.mbw__cap { margin: 22px 0 clamp(48px, 6vw, 84px); font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.mbw__cap span { display: none; }
+.mbw__split { grid-template-columns: 1.25fr 1fr; }
+.mbw__t { font-size: clamp(1.4rem, 2.2vw, 2rem); font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; margin-bottom: 18px; }
+@media (max-width: 1023px) { .mbw__split { grid-template-columns: 1fr; } }
+@media (max-width: 767px) {
+  .mbw__scroll { overflow-x: auto; padding: 6px var(--pad) 10px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .mbw__wall { width: 820px; box-shadow: 0 0 0 4px #1d1d1d; }
+  .mbw__cap span { display: inline; }
+}
